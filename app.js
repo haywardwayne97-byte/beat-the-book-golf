@@ -295,6 +295,8 @@
           : `The answer is <b>${esc(q.c[q.a])}</b>.`}</p>
         <button class="btn block" data-close>Keep playing</button>`;
       if (right) confetti();
+          const after = document.getElementById('qafter');
+          if (after && after.scrollIntoView) after.scrollIntoView({ block: 'end', behavior: 'smooth' });
     }));
   }
 
@@ -394,10 +396,13 @@
     stopScanner();
     modal.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
     modal.hidden = false;
+    document.body.classList.add('modal-open');
+    const sh = modal.querySelector('.sheet'); if (sh) sh.scrollTop = 0;
   }
   function closeModal() {
     stopScanner();
     modal.hidden = true;
+    document.body.classList.remove('modal-open');
     modal.innerHTML = '';
   }
   modal.addEventListener('click', e => {
