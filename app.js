@@ -391,6 +391,13 @@
     scan = null;
   }
 
+  // Size the question panel to the part of the screen you can see (works on older iPads too).
+  function fitSheet() {
+    const sh = modal.querySelector('.sheet');
+    if (sh) sh.style.maxHeight = (window.innerHeight - (window.innerWidth <= 560 ? 12 : 32)) + 'px';
+  }
+  window.addEventListener('resize', () => { if (!modal.hidden) fitSheet(); });
+
   // ---------- modal, toast, confetti ----------
   function showModal(html) {
     stopScanner();
@@ -398,6 +405,7 @@
     modal.hidden = false;
     document.body.classList.add('modal-open');
     const sh = modal.querySelector('.sheet'); if (sh) sh.scrollTop = 0;
+    fitSheet();
   }
   function closeModal() {
     stopScanner();

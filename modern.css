@@ -145,11 +145,31 @@ button.avatar { cursor: pointer; }
 .sheet { border-radius: 28px; box-shadow: var(--shadow-lg); padding: 22px; animation: pop .22s ease-out;
   max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
   overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
-.modal { height: 100vh; height: 100dvh; }
 body.modal-open { overflow: hidden; }
+
+/* Older iPads/Safari (before 14.1) don't know "inset" or flex "gap": spell them out. */
+.modal { top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; }
+.modal[hidden] { display: none; }
+.confetti { top: 0; right: 0; bottom: 0; left: 0; }
+.scanframe { top: 16%; right: 16%; bottom: 16%; left: 16%; }
+.t-hogwarts::after { top: .25in; right: .25in; bottom: .25in; left: .25in; }
+.t-comic::after { top: .2in; right: .2in; bottom: .2in; left: .2in; }
+@supports not (inset: 0) {
+  .btn .ico { margin: 0 .35em; }
+  h2 .ico { margin-right: 10px; }
+  .qhole .ico, .hole-head .muted .ico, .pcard .sub .ico { margin-right: 6px; }
+  .result .ico { margin-right: 8px; }
+  .row > * + *, .topbar > * + *, .navbar .inner > * + * { margin-left: 10px; }
+  .player-list li > * + *, .pcard > * + *, .qbanner > * + *, .rank li > * + *, .paper-total > * + * { margin-left: 12px; }
+  .counter > * + * { margin-left: 4px; }
+  .choice .letter { margin-right: 12px; }
+  .how li::before { margin-right: 12px; }
+  .chips > *, .tools > * { margin: 0 8px 8px 0; }
+  .chip .avatar { margin-right: 8px; }
+}
 @keyframes pop { from { transform: translateY(16px) scale(.98); opacity: 0; } }
 @media (max-width: 560px) {
-  .modal { align-items: end; padding: 0; }
+  .modal { align-items: flex-end; padding: 0; }
   .sheet { border-radius: 28px 28px 0 0; max-height: 88vh; max-height: calc(100dvh - 24px); padding: 14px 20px calc(22px + env(safe-area-inset-bottom)); animation: slideup .25s ease-out; }
   .sheet::before { content: ''; display: block; width: 44px; height: 5px; border-radius: 3px; background: #d6e0da; margin: 0 auto 14px; }
   @keyframes slideup { from { transform: translateY(100%); } }
