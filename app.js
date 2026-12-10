@@ -2,8 +2,33 @@
 // and QR bonus questions (−1 on that hole when the team gets it right).
 (function () {
   const { esc } = MG;
-  const AVATARS = ['🦊', '🐸', '🐼', '🦄', '🐯', '🐙', '🐶', '🐱', '🦖', '🐵', '🐰', '🐧'];
-  const COLORS = ['#e4572e', '#2e86de', '#f4b400', '#8e44ad', '#17a589', '#e84393', '#ff7f11', '#5d6d7e'];
+  const AVATARS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'];
+  const COLORS = ['#ef4444', '#3b82f6', '#f59e0b', '#8b5cf6', '#14b8a6', '#ec4899', '#f97316', '#64748b'];
+  // Simple line icons (no emoji).
+  const P = {
+    flag: '<path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5"/><circle cx="17.5" cy="19" r="1.6"/>',
+    home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    prev: '<path d="M15 5l-7 7 7 7"/>',
+    next: '<path d="M9 5l7 7-7 7"/>',
+    play: '<path d="M7 5v14l11-7z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2M20 14v2M14 20h6M18 17v3"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/>',
+    print: '<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>',
+    again: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 17h.01"/>',
+    thumb: '<path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 2 2v4h5.2a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17 20H7"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    medal: '<circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5M15.5 11 18 3h-4l-2 5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
+  };
+  const icon = (n, fill) => `<svg class="ico" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+  const initials = name => { const w = String(name || '?').trim().split(/\s+/); return esc(((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase()); };
   const JSQR_URL = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';
 
   const app = document.getElementById('app');
@@ -34,28 +59,30 @@
   }
 
   function renderHome() {
+    app.className = 'wrap';
     const inProgress = game && !game.finished;
     app.innerHTML = `
       <div class="hero">
-        <span class="flag">📚⛳</span>
+        <span class="flag">${icon('flag')}</span>
         <h1>${esc(course.title)}</h1>
         <p class="muted">${esc(course.subtitle)} · ${course.holes} holes</p>
       </div>
-      <div class="stack" style="margin-top:20px">
-        ${inProgress ? `<button class="btn block sun" data-act="continue">▶️ Keep playing (hole ${game.current + 1})</button>` : ''}
-        <button class="btn block" data-act="new">🏌️ New team game</button>
-        <button class="btn block ghost" data-act="scan">📷 Scan a QR code</button>
-        ${game && game.finished ? `<button class="btn block ghost" data-act="last">🏆 Our last scorecard</button>` : ''}
+      <div class="stack home-actions">
+        ${inProgress ? `<button class="btn block sun" data-act="continue">${icon('play', 1)} Keep playing (hole ${game.current + 1})</button>` : ''}
+        <button class="btn block" data-act="new">${icon('users')} New team game</button>
+        <button class="btn block ghost" data-act="scan">${icon('qr')} Scan a QR code</button>
+        ${game && game.finished ? `<button class="btn block ghost" data-act="last">${icon('trophy')} Our last scorecard</button>` : ''}
       </div>
       <a class="link-quiet" href="teacher.html">Grown-ups: questions, QR codes &amp; printable scorecards</a>`;
   }
 
   function renderSetup() {
+    app.className = 'wrap';
     const players = draft.players;
     const full = players.length >= course.players;
     app.innerHTML = `
       <div class="topbar">
-        <button class="icon-btn" data-act="home" aria-label="Back">←</button>
+        <button class="icon-btn" data-act="home" aria-label="Back">${icon('back')}</button>
         <div class="title"><b>Your team</b></div>
         <span style="width:48px"></span>
       </div>
@@ -71,11 +98,11 @@
         </form>
         ${players.length ? `<ul class="player-list">${players.map((p, i) => `
           <li>
-            <button class="avatar" style="--c:${p.color}" data-act="avatar" data-i="${i}" aria-label="Change animal for ${esc(p.name)}">${p.emoji}</button>
+            <button class="avatar" style="--c:${p.color}" data-act="avatar" data-i="${i}" aria-label="Change color for ${esc(p.name)}">${initials(p.name)}</button>
             <span class="pname">${i + 1}. ${esc(p.name)}</span>
             <button class="x" data-act="remove" data-i="${i}" aria-label="Remove ${esc(p.name)}">×</button>
           </li>`).join('')}</ul>
-          <p class="muted center" style="font-size:15px;margin:10px 0 0">Tap an animal to change it.</p>`
+          <p class="muted center" style="font-size:15px;margin:10px 0 0">Tap a badge to change its color.</p>`
         : `<p class="muted center" style="margin:16px 0 4px">Add everyone on your team.</p>`}
       </div>
       <div class="card rules">
@@ -88,7 +115,7 @@
         </ul>
       </div>
       <div class="navbar"><div class="inner">
-        <button class="btn sun" data-act="start" ${players.length ? '' : 'disabled'}>Let's play! ⛳</button>
+        <button class="btn sun" data-act="start" ${players.length ? '' : 'disabled'}>Let's play! ${icon('next')}</button>
       </div></div>`;
     document.getElementById('tname').addEventListener('input', e => { draft.team = e.target.value; saveDraft(); });
   }
@@ -97,11 +124,12 @@
     const h = game.current;
     const info = holeInfo(h);
     const last = h === game.holes - 1;
+    app.className = 'wrap t-' + ((course.info[h] && course.info[h].theme) || 'classic');
     app.innerHTML = `
       <div class="topbar">
-        <button class="icon-btn" data-act="home" aria-label="Menu">🏠</button>
+        <button class="icon-btn" data-act="home" aria-label="Menu">${icon('home')}</button>
         <div class="title"><b>Hole ${h + 1}</b><span class="muted" style="font-size:15px">of ${game.holes}</span></div>
-        <button class="icon-btn" data-act="scan" aria-label="Scan QR code">📷</button>
+        <button class="icon-btn" data-act="scan" aria-label="Scan QR code">${icon('qr')}</button>
       </div>
       <div class="dots">${Array.from({ length: game.holes }, (_, i) =>
         `<button data-act="go" data-i="${i}" class="${i === h ? 'cur' : holePlayed(i) ? 'done' : ''}" aria-label="Hole ${i + 1}">${i + 1}</button>`).join('')}</div>
@@ -111,10 +139,10 @@
       </div>
       ${tab === 'hole' ? holeHtml(h, info) : boardHtml()}
       <div class="navbar"><div class="inner">
-        <button class="btn ghost" data-act="prev" ${h === 0 ? 'disabled' : ''} aria-label="Previous hole">◀</button>
+        <button class="btn ghost" data-act="prev" ${h === 0 ? 'disabled' : ''} aria-label="Previous hole">${icon('prev')}</button>
         ${last
-          ? `<button class="btn sun" data-act="finish">Finish 🏆</button>`
-          : `<button class="btn" data-act="next">Next hole ▶</button>`}
+          ? `<button class="btn sun" data-act="finish">${icon('trophy')} Finish</button>`
+          : `<button class="btn" data-act="next">Next hole ${icon('next')}</button>`}
       </div></div>`;
   }
 
@@ -124,35 +152,36 @@
     const b = game.bonus[h];
     const head = info.name ? `
       <div class="card hole-head">
+        <div class="kicker">Hole ${h + 1}</div>
         <div class="hole-name">${esc(info.name)}</div>
-        <div class="muted">📖 ${esc(info.book)}${info.subject ? ` · ${esc(info.subject)}` : ''}</div>
+        <div class="muted">${icon('book')} ${esc(info.book)}${info.subject ? ` · ${esc(info.subject)}` : ''}</div>
       </div>` : '';
     const players = game.players.map(p => {
       const n = (game.scores[p.id] || [])[h] || 0;
       const isBest = n && n === best && game.players.length > 1;
       return `
-        <div class="card pcard" style="--c:${p.color}">
-          <span class="avatar" style="--c:${p.color}">${p.emoji}</span>
+        <div class="card pcard${isBest ? ' best' : ''}" style="--c:${p.color}">
+          <span class="avatar" style="--c:${p.color}">${initials(p.name)}</span>
           <div class="info">
             <span class="pname">${esc(p.name)}</span>
-            <span class="sub">${isBest ? '🏅 Team best!' : '&nbsp;'}</span>
+            <span class="sub">${isBest ? icon('medal') + ' Team best' : '&nbsp;'}</span>
           </div>
           <div class="counter">
-            <button class="step" data-act="minus" data-id="${p.id}" ${n <= 0 ? 'disabled' : ''} aria-label="One less stroke for ${esc(p.name)}">−</button>
+            <button class="step" data-act="minus" data-id="${p.id}" ${n <= 0 ? 'disabled' : ''} aria-label="One less stroke for ${esc(p.name)}">${icon('minus')}</button>
             <span class="num ${n ? '' : 'zero'}" aria-live="polite">${n}</span>
-            <button class="step plus" data-act="plus" data-id="${p.id}" ${n >= game.max ? 'disabled' : ''} aria-label="One more stroke for ${esc(p.name)}">+</button>
+            <button class="step plus" data-act="plus" data-id="${p.id}" ${n >= game.max ? 'disabled' : ''} aria-label="One more stroke for ${esc(p.name)}">${icon('plus')}</button>
           </div>
         </div>`;
     }).join('');
     const bonus = `
       <div class="card qbanner ${b === true ? 'done' : b === false ? 'tried' : ''}">
-        <span class="big">${b === true ? '⭐' : b === false ? '👍' : '❓'}</span>
+        <span class="big">${b === true ? icon('star', 1) : b === false ? icon('thumb') : icon('help')}</span>
         <div style="flex:1">${b === true
           ? `<b>Bonus correct! −1</b><div class="muted" style="font-size:15px">Nice reading, team!</div>`
           : b === false
             ? `<b>Bonus tried</b><div class="muted" style="font-size:15px">No change this time: 0</div>`
             : `<b>Bonus question!</b><div class="muted" style="font-size:15px">Scan this hole's QR code to answer.</div>`}</div>
-        ${b == null ? `<button class="btn small sun" data-act="scan">📷 Scan</button>` : ''}
+        ${b == null ? `<button class="btn small sun" data-act="scan">${icon('qr')} Scan</button>` : ''}
       </div>`;
     const sum = `
       <div class="card hole-sum">
@@ -167,22 +196,23 @@
   function boardHtml() {
     return `
       <div class="card paper-wrap">${MG.scorecardHtml(course, game)}</div>
-      <button class="btn block ghost" data-act="print">🖨️ Print or save scorecard</button>`;
+      <button class="btn block ghost" data-act="print">${icon('print')} Print or save scorecard</button>`;
   }
 
   function renderFinish() {
     const total = MG.teamTotal(game);
+    app.className = 'wrap';
     app.innerHTML = `
-      <div class="trophy">🏆</div>
+      <div class="trophy">${icon('trophy')}</div>
       <h1 class="center" style="margin-top:8px">${game.team ? esc(game.team) : 'Great game, team'}!</h1>
       <p class="center muted" style="margin:0">Your team total</p>
       <div class="big-total">${total}</div>
       <p class="center muted">${game.bonus.filter(x => x === true).length} bonus question${game.bonus.filter(x => x === true).length === 1 ? '' : 's'} right. Lowest total wins!</p>
       <div class="card paper-wrap">${MG.scorecardHtml(course, game)}</div>
       <div class="stack">
-        <button class="btn block" data-act="print">🖨️ Print or save scorecard</button>
-        <button class="btn block sun" data-act="again">🔁 Play again (same team)</button>
-        <button class="btn block ghost" data-act="home">🏠 Home</button>
+        <button class="btn block" data-act="print">${icon('print')} Print or save scorecard</button>
+        <button class="btn block sun" data-act="again">${icon('again')} Play again (same team)</button>
+        <button class="btn block ghost" data-act="home">${icon('home')} Home</button>
       </div>`;
     if (!renderFinish.celebrated) { renderFinish.celebrated = true; confetti(); }
   }
@@ -230,14 +260,14 @@
     if (playing && game.bonus[h] != null) {
       showModal(`
         <div class="center"><span class="qhole">Hole ${q.h}</span>
-        <div class="trophy" style="font-size:64px">${game.bonus[h] ? '⭐' : '👍'}</div>
+        <div class="trophy${game.bonus[h] ? '' : ' calm'}">${game.bonus[h] ? icon('star', 1) : icon('thumb')}</div>
         <p class="qtext">Your team already answered the hole ${q.h} question!</p>
         <button class="btn block" data-close>OK</button></div>`);
       return;
     }
     const letters = 'ABCD';
     showModal(`
-      <span class="qhole">⛳ Hole ${q.h}${q.n ? ` · ${esc(q.n)}` : ''}</span>
+      <span class="qhole">${icon('flag')} Hole ${q.h}${q.n ? ` · ${esc(q.n)}` : ''}</span>
       <p class="qtext">${esc(q.q)}</p>
       <p class="muted" style="margin:-8px 0 14px;font-size:15px">Talk it over with your team, then pick one answer.</p>
       <div class="choices">${q.c.map((c, i) => `<button class="choice" data-pick="${i}"><span class="letter">${letters[i]}</span>${esc(c)}</button>`).join('')}</div>
@@ -259,7 +289,7 @@
         if (view === 'play') render();
       }
       document.getElementById('qafter').innerHTML = `
-        <p class="result">${right ? '🎉 Correct!' : 'Good try! 💪'}</p>
+        <p class="result ${right ? 'ok' : 'no'}">${right ? icon('check') + ' Correct!' : 'Good try!'}</p>
         <p class="center muted">${right
           ? (playing ? `<b>−1</b> on hole ${q.h} for your team!` : 'Start a team game to get the −1 bonus!')
           : `The answer is <b>${esc(q.c[q.a])}</b>.`}</p>
@@ -278,7 +308,7 @@
       MG.save('mg-course', course);
       if (!game || game.finished) view = 'home';
       render();
-      toast(`⛳ Ready for ${course.title}`);
+      toast(`Ready for ${course.title}`);
       return true;
     }
     if (params.has('q')) { openQuestion(MG.dec(params.get('q'))); return true; }
@@ -304,7 +334,7 @@
 
   async function openScanner() {
     showModal(`
-      <h2 class="center">📷 Scan a QR code</h2>
+      <h2 style="justify-content:center">${icon('camera')} Scan a QR code</h2>
       <div class="scanbox"><video id="scanvid" playsinline muted></video><div class="scanframe"></div></div>
       <p class="center muted" id="scanmsg">Point the camera at the code.</p>
       <button class="btn block ghost" data-close>Cancel</button>`);
@@ -387,10 +417,10 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const box = document.createElement('div');
     box.className = 'confetti';
-    const bits = ['🎉', '⭐', '⛳', '📚', '✨', '🟢', '🟡'];
-    for (let i = 0; i < 28; i++) {
+    const bits = ['#22c55e', '#fbbf24', '#3b82f6', '#ec4899', '#8b5cf6', '#f97316'];
+    for (let i = 0; i < 36; i++) {
       const s = document.createElement('span');
-      s.textContent = bits[i % bits.length];
+      s.style.background = bits[i % bits.length];
       s.style.left = Math.random() * 100 + '%';
       s.style.animationDuration = 1.8 + Math.random() * 1.6 + 's';
       s.style.animationDelay = Math.random() * 0.5 + 's';
@@ -432,7 +462,7 @@
       case 'scan': openScanner(); break;
       case 'avatar': {
         const p = draft.players[i];
-        p.emoji = AVATARS[(AVATARS.indexOf(p.emoji) + 1) % AVATARS.length];
+        p.color = COLORS[(COLORS.indexOf(p.color) + 1) % COLORS.length];
         saveDraft(); render(); break;
       }
       case 'remove': draft.players.splice(i, 1); saveDraft(); render(); break;

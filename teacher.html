@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the Book Setup</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Bangers&family=Chewy&family=Cinzel:wght@700&family=Cinzel+Decorative:wght@700&family=Lobster&family=Mountains+of+Christmas:wght@700&family=Patrick+Hand&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="signs.css">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="modern.css">
+<style>
+  .wrap { max-width: 860px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .field.sm { font-size: 17px; padding: 9px 12px; }
+  textarea.field { resize: vertical; min-height: 64px; }
+  .hole { border-left: 8px solid var(--line); }
+  .hole.ready { border-left-color: var(--grass); }
+  .hole h3 { display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 14px; font-weight: 600; border-radius: 999px; padding: 2px 10px; background: #fff1c2; color: #6b5200; }
+  .ready .badge { background: var(--grass-light); color: var(--grass-dark); }
+  .ch { display: flex; align-items: center; gap: 8px; }
+  .ch input[type=radio] { width: 24px; height: 24px; accent-color: var(--grass); flex: none; }
+  .ch .field { flex: 1; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; }
+  .saved { font-size: 15px; color: var(--grass-dark); min-height: 1.2em; }
+  .warn { background: #fff1c2; border-radius: 14px; padding: 12px 14px; font-size: 16px; }
+  .testlink { font-size: 15px; }
+  /* print layouts */
+  .qr-card { border: 2px dashed #999; border-radius: 18px; text-align: center; padding: .3in .3in .25in; font-family: 'Fredoka', Arial, sans-serif; break-inside: avoid; height: 4.9in; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .qr-card .k { font-size: 20px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #333; }
+  .qr-card .n { font-size: 30px; font-weight: 700; line-height: 1.1; margin: 4px 0 2px; }
+  .qr-card .b { font-size: 16px; color: #444; }
+  .qr-card svg { width: 2.7in; height: 2.7in; margin: 10px 0 6px; }
+  .qr-card .s { font-size: 20px; font-weight: 600; }
+  .qr-sheet { display: grid; grid-template-columns: 1fr; gap: .25in; }
+  .four { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 4.7in; gap: .18in; break-inside: avoid; }
+  .four .paper { font-size: 10px; min-width: 0; border-radius: 10px; }
+  .four .paper-title { font-size: 19px; }
+  .four .paper-sub { font-size: 10.5px; }
+  .four .paper-body { padding: 6px 10px 10px; }
+  .four .paper-note { font-size: 9.5px; margin: 4px 0 6px; }
+  .four .paper-table { font-size: 10px; }
+  .four .paper-table th, .four .paper-table td { height: 0.36in; border-width: 1px; }
+  .four .paper-table th:first-child { width: 34%; }
+  .four .paper-total { font-size: 15px; }
+  .four .paper-box { min-width: 0.95in; height: 0.36in; }
+  .four .paper-win { font-size: 11px; }
+  @media print {
+    .print-area .paper { max-width: none; }
+    .qr-sheet { grid-template-columns: 1fr; }
+    .page { break-after: page; }
+  }
+  body.locked #setup { display: none; }
+  #gate { max-width: 420px; margin: 12vh auto 0; padding: 0 16px; }
+  #gate .ico-big { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 14px; background: var(--ink); color: #fff; }
+  #gate .ico-big .ico { width: 34px; height: 34px; }
+  #gate .err { color: var(--bad); font-weight: 700; min-height: 1.4em; margin: 8px 0 0; font-size: 15px; }
+</style>
+<script src="lock.js"></script>
+</head>
+<body class="locked">
+<div id="gate">
+  <div class="card center" style="padding:28px 22px">
+    <div class="ico-big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1 style="font-size:26px">Grown-ups only</h1>
+    <p class="muted" style="font-size:15px;margin:4px 0 16px">Enter the grown-up passcode to set up questions and print signs.</p>
+    <form id="gateform" class="stack">
+      <input class="field" id="gatepass" type="password" placeholder="Passcode" autocomplete="current-password" required>
+      <button class="btn block">Unlock</button>
+    </form>
+    <p class="err" id="gateerr"></p>
+    <a class="link-quiet" href="./" style="margin-top:8px">Back to the scorecard</a>
+  </div>
+</div>
+<main class="wrap" id="setup">
+  <div class="topbar">
+    <a class="icon-btn" href="./" aria-label="Back to the game" style="display:grid;place-items:center;text-decoration:none"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="title"><b>Grown-up setup</b><span class="muted" style="font-size:15px">Questions, QR codes &amp; scorecards</span></div>
+    <span style="width:48px"></span>
+  </div>
+
+  <div id="filewarn" class="warn" hidden>You opened this page from a file on your computer, so QR codes would point to that file. Open it from the website (for example <b>https://your-name.github.io/beat-the-book-golf/teacher.html</b>) before printing QR codes.</div>
+
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Print</h2>
+    <div class="tools" style="margin-top:10px">
+      <button class="btn" id="printQR">Hole QR signs (1 per page)</button>
+      <button class="btn ghost" id="printCards">Blank scorecards (4 per page)</button>
+      <button class="btn ghost" id="printStart">"Start here" QR</button>
+    </div>
+    <p class="muted" style="font-size:15px;margin:12px 0 0">Each hole gets its own full-page sign, themed for its hole name (change the theme on each hole below). In the print window, turn off <b>Headers and footers</b> and turn on <b>Background graphics</b>. Each hole's QR code has its question built in. Change a question, then reprint that hole's code. Kids never need to sign in to anything.</p>
+  </div>
+
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5"/><circle cx="17.5" cy="19" r="1.6"/></svg> Course</h2>
+    <div class="grid2" style="margin-top:10px">
+      <div><label class="lbl" for="title">Title</label><input class="field sm" id="title" maxlength="60"></div>
+      <div><label class="lbl" for="subtitle">Subtitle</label><input class="field sm" id="subtitle" maxlength="80"></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div><label class="lbl" for="holes">Holes</label><select class="field sm" id="holes"></select></div>
+      <div><label class="lbl" for="players">Players per team</label><select class="field sm" id="players"></select></div>
+      <div><label class="lbl" for="max">Most strokes</label><select class="field sm" id="max"></select></div>
+    </div>
+    <p class="saved" id="saved"></p>
+  </div>
+
+  <div id="holeList"></div>
+
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg> Backup</h2>
+    <p class="muted" style="font-size:15px;margin:6px 0 12px">Your questions are saved in this browser. Download a copy to move them to another computer.</p>
+    <div class="tools">
+      <button class="btn ghost small" id="download">Download backup</button>
+      <label class="btn ghost small" style="cursor:pointer">Load backup<input type="file" id="upload" accept=".json,application/json" hidden></label>
+      <button class="btn ghost small" id="reset">Reset to built-in course</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Grown-up passcode</h2>
+    <p class="muted" style="font-size:15px;margin:6px 0 12px">To change the passcode: type a new one, click <b>Make new lock file</b>, then upload the <b>lock.js</b> file it downloads to your GitHub repository (Add file → Upload files). It replaces the old one, and other devices will need the new passcode.</p>
+    <form id="pwform" class="stack">
+      <input class="field sm" name="password" type="password" placeholder="New passcode (8+ characters)" minlength="8" autocomplete="new-password" required>
+      <input class="field sm" name="again" type="password" placeholder="Type it again" minlength="8" autocomplete="new-password" required>
+      <div class="tools"><button class="btn small">Make new lock file</button><button type="button" class="btn ghost small" id="lockNow">Lock this page</button></div>
+    </form>
+  </div>
+</main>
+<div id="print-area" class="print-area"></div>
+<div id="toast" class="toast" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="shared.js"></script>
+<script src="signart.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>
